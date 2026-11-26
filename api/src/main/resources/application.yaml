@@ -1,0 +1,49 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: TaskFlow API
+
+  # Conexión a Base de Datos Relacional MySQL
+  datasource:
+    url: jdbc:mysql://localhost:3307/taskflowdb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: Sofi0322
+
+  # Configuración JPA para MySQL
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # Ejecutar data.sql también contra MySQL (no solo en BDs embebidas)
+  sql:
+    init:
+      mode: always
+
+# Configuración de Swagger UI y OpenAPI 3
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+# Propiedades personalizadas para el proyecto integrador
+taskflow:
+  environment: Desarrollo Local (MySQL)
+  max-tasks: 100
+  stats:
+    enabled: true
+  security:
+    jwt:
+      secret: ${JWT_SECRET:ClaveSecretaSuperSeguraParaTaskFlowApi2026!}
+      expiration-ms: ${JWT_EXPIRATION_MS:28800000} # 8 horas
