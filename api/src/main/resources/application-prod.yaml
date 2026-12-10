@@ -1,0 +1,22 @@
+server:
+  port: ${PORT:8081}
+
+spring:
+  application:
+    name: TaskFlow API
+  datasource:
+    url: ${SPRING_DB_URL}
+    username: ${SPRING_DB_USER}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+      show-sql: false
+
+taskflow:
+  security:
+    cors:
+      allowed-origins:
+        - "https://*.render.com"
+        - "http://localhost:3000"
